@@ -1,10 +1,12 @@
 const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema({
-    name: String,
-    price: Number,
-    description: String,
-    image: String
+    name: { type: String, required: true, trim: true },
+    price: { type: Number, required: true, min: 0 },
+    description: { type: String, default: "", trim: true },
+    image: { type: String, default: "", trim: true },
+    createdBy: { type: String, required: true },
+    createdAt: { type: Date, default: Date.now }
 });
 
 module.exports = mongoose.model("Product", productSchema);

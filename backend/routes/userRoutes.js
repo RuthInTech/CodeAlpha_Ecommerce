@@ -8,7 +8,9 @@ router.post("/register", async (req, res) => {
     try {
         console.log("Register request:", req.body); // debug
 
-        const { username, email, password } = req.body;
+        const username = (req.body.username || "").trim();
+        const email = (req.body.email || "").trim().toLowerCase();
+        const { password } = req.body;
 
         if (!username || !email || !password) {
             return res.status(400).json({ error: "All fields required" });
@@ -33,6 +35,9 @@ router.post("/register", async (req, res) => {
 
     } catch (error) {
         console.log("REGISTER ERROR:", error);
+        if (error && error.code === 11000) {
+            return res.status(400).json({ error: "Email already registered!" });
+        }
         res.status(500).json({ error: "Registration failed!" });
     }
 });
@@ -43,7 +48,8 @@ router.post("/login", async (req, res) => {
     try {
         console.log("Login request:", req.body); // debug
 
-        const { email, password } = req.body;
+        const email = (req.body.email || "").trim().toLowerCase();
+        const { password } = req.body;
 
         if (!email || !password) {
             return res.status(400).json({ error: "Email and password required" });
