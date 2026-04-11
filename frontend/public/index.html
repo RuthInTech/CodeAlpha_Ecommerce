@@ -9,9 +9,81 @@
 </head>
 
 <body>
-    <h1>Welcome to NeckOverflow Store 🛒</h1>
-    <h2>Cart Items: <span id="cart-count">0</span></h2>
-    <div id="products"></div>
+    <div class="page-shell">
+        <section class="hero">
+            <p class="eyebrow">NeckOverflow Store</p>
+            <h1>Black neon commerce dashboard</h1>
+            <p class="hero-copy">Register, log in, upload products, and manage your cart from one glowing dashboard.</p>
+        </section>
+
+        <section id="authPanel" class="panel auth-panel">
+            <div class="panel-header">
+                <h2>Access Portal</h2>
+                <p>Register or log in to open the dashboard.</p>
+            </div>
+
+            <div class="auth-grid">
+                <div class="auth-card">
+                    <h3>Register</h3>
+                    <input id="regUsername" placeholder="Username">
+                    <input id="regEmail" placeholder="Email">
+                    <input id="regPassword" type="password" placeholder="Password">
+                    <button onclick="register()">Create Account</button>
+                </div>
+
+                <div class="auth-card">
+                    <h3>Login</h3>
+                    <input id="loginEmail" placeholder="Email">
+                    <input id="loginPassword" type="password" placeholder="Password">
+                    <button onclick="login()">Enter Dashboard</button>
+                </div>
+            </div>
+
+            <p id="authMessage" class="status-message"></p>
+        </section>
+
+        <section id="dashboardPanel" class="panel dashboard-panel">
+            <div class="dashboard-topbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Product list, seller uploads, and checkout.</p>
+                </div>
+                <div class="dashboard-actions">
+                    <span class="cart-pill">Cart: <strong id="cart-count">0</strong></span>
+                    <button class="ghost-button" onclick="deleteAllProducts()">Delete All Products</button>
+                    <button class="ghost-button" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div id="sellerPanel" class="dashboard-card">
+                <h3>Upload Product</h3>
+                <input id="productName" placeholder="Product name">
+                <input id="productPrice" type="number" min="0" step="0.01" placeholder="Price">
+                <input id="productImage" placeholder="Image URL (optional)">
+                <input id="productDescription" placeholder="Description (optional)">
+                <button onclick="uploadProduct()">Upload Product</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="section-head">
+                        <h3>Cart</h3>
+                        <button onclick="placeOrder()">Checkout</button>
+                    </div>
+                    <div id="cart"></div>
+                </div>
+
+                <div class="dashboard-card dashboard-products">
+                    <div class="section-head">
+                        <h3>Products</h3>
+                        <p>Fresh uploads appear here instantly.</p>
+                    </div>
+                    <div id="products"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
     <script src="script.js"></script>
 
 </body>
